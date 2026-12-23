@@ -17,5 +17,5 @@ try {
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     // Terminate script if connection fails
-    die('Database connection failed: ' . $e->getMessage());
+    die('Database connection failed.');
 }

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DB_HOST: 127.0.0.1
+      DB_NAME: library_v2
+      DB_USER: root
+      DB_PASS: root
+      LMS_BASE_URL: http://localhost:8000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: pdo_mysql, curl
+      - name: PHP syntax check
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Ensure no API keys are committed
+        run: "! grep -rEn 'sk-or-v1-[a-f0-9]{20,}' --include='*.php' ."
+      - name: Unit tests
+        run: php tests/run.php
+      - name: Load schema and demo data
+        run: |
+          mysql -h127.0.0.1 -uroot -proot < database/schema.sql
+          mysql -h127.0.0.1 -uroot -proot < database/seed.sql
+      - name: End-to-end smoke test
+        run: |
+          php -S localhost:8000 > server.log 2>&1 &
+          sleep 2
+          BASE=http://localhost:8000 DB_CMD="mysql -h127.0.0.1 -uroot -proot library_v2" tests/smoke.sh

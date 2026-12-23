@@ -1,0 +1,10 @@
+# Uploaded files are served only through download.php (which requires a login).
+# Deny every direct request, and never execute scripts from here.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>
+Options -Indexes

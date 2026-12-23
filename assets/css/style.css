@@ -1,0 +1,985 @@
+/* =========================
+   1. DESIGN TOKENS
+   ========================= */
+
+:root {
+    /* Background color for the main page */
+    --bg: #f8fafc;
+    /* Surface color for cards and containers */
+    --surface: #ffffff;
+    /* Secondary surface color for subtle backgrounds */
+    --surface-2: #f1f5f9;
+    /* Primary text color */
+    --text: #0f172a;
+    /* Softer text color for secondary text */
+    --text-soft: #334155;
+    /* Muted text color for hints and less important text */
+    --muted: #64748b;
+    /* Border color for elements */
+    --border: #e2e8f0;
+
+    /* Primary brand color */
+    --primary: #2563eb;
+    /* Darker primary color for hover states */
+    --primary-dark: #1d4ed8;
+    /* Danger color for errors and rejections */
+    --danger: #dc2626;
+    /* Success color for confirmations */
+    --success: #15803d;
+
+    /* Soft shadow for subtle elevation */
+    --shadow-soft: 0 4px 10px rgba(15, 23, 42, 0.04);
+    /* Card shadow for standard elevation */
+    --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+    /* Strong shadow for prominent elements */
+    --shadow-strong: 0 10px 30px rgba(15, 23, 42, 0.08);
+
+    /* Border radius for rounded corners */
+    --radius: 16px;
+
+    /* Header background color */
+    --header-bg: #0f172a;
+    /* Header text color */
+    --header-text: #f8fafc;
+    /* Navigation link color */
+    --nav-link: #cbd5e1;
+    /* Navigation hover background */
+    --nav-hover-bg: rgba(255, 255, 255, 0.1);
+
+    /* Success alert background */
+    --success-bg: #dcfce7;
+    /* Success alert text */
+    --success-text: #166534;
+    /* Success alert border */
+    --success-border: #86efac;
+
+    /* Error alert background */
+    --error-bg: #fee2e2;
+    /* Error alert text */
+    --error-text: #991b1b;
+    /* Error alert border */
+    --error-border: #fca5a5;
+}
+
+/* Dark theme overrides for design tokens */
+html[data-theme="dark"] {
+    /* Dark background */
+    --bg: #020617;
+    /* Dark surface */
+    --surface: #020617;
+    /* Dark secondary surface */
+    --surface-2: #0b1220;
+
+    /* Light text for dark theme */
+    --text: #e5e7eb;
+    /* Softer light text */
+    --text-soft: #cbd5e1;
+    /* Muted light text */
+    --muted: #9ca3af;
+    /* Dark border */
+    --border: #1f2937;
+
+    /* Light primary */
+    --primary: #60a5fa;
+    /* Darker light primary */
+    --primary-dark: #3b82f6;
+    /* Light danger */
+    --danger: #f97373;
+    /* Light success */
+    --success: #4ade80;
+
+    /* Dark shadows */
+    --shadow-soft: 0 4px 18px rgba(0, 0, 0, 0.45);
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
+    --shadow-strong: 0 16px 40px rgba(0, 0, 0, 0.6);
+
+    /* Dark header */
+    --header-bg: #020617;
+    /* Light header text */
+    --header-text: #f9fafb;
+    /* Light nav link */
+    --nav-link: #e5e7eb;
+    /* Dark nav hover */
+    --nav-hover-bg: rgba(148, 163, 184, 0.25);
+
+    /* Dark success background */
+    --success-bg: #14532d;
+    /* Light success text */
+    --success-text: #bbf7d0;
+    /* Dark success border */
+    --success-border: #16a34a;
+
+    /* Dark error background */
+    --error-bg: #7f1d1d;
+    /* Light error text */
+    --error-text: #fee2e2;
+    /* Dark error border */
+    --error-border: #fca5a5;
+}
+
+/* =========================
+   2. GLOBAL RESETS & BASE
+   ========================= */
+
+/* Reset margins and padding for all elements, and set box-sizing to border-box for consistent sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Set base font, background, text color, and line height for the body */
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* Style links to inherit color, remove underline, and add transition */
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+/* Ensure images are responsive and display as block */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* =========================
+   3. LAYOUT CONTAINERS
+   ========================= */
+
+/* Center containers with max width and auto margins */
+.container,
+.main-content {
+    width: min(1200px, 92%);
+    margin: 24px auto;
+}
+
+/* Full height auth page with centered content */
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+/* =========================
+   4. CARDS & COMMON BLOCKS
+   ========================= */
+
+/* Common styles for cards and blocks: background, border, shadow, text color */
+.page-card,
+.auth-card,
+.stats-card,
+.book-card,
+.info-box,
+.notification-item,
+.empty-state-box {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    color: var(--text);
+}
+
+/* Padding for page and auth cards */
+.page-card,
+.auth-card {
+    padding: 24px;
+}
+
+/* Max width for auth card */
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+}
+
+/* Margin bottom for headings in cards */
+.page-card h1,
+.auth-card h1 {
+    margin-bottom: 10px;
+}
+
+/* Muted text class for descriptions */
+.muted {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+/* =========================
+   5. FORMS & INPUTS
+   ========================= */
+
+/* Label styling for form fields */
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+/* Base styling for input, select, textarea */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+/* Placeholder color */
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+}
+
+/* Focus state with primary border and shadow */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+/* Password wrapper for visibility toggle */
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 48px;
+}
+
+/* Toggle button for password visibility */
+.toggle-password {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    margin-top: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-soft);
+    cursor: pointer;
+}
+
+/* Grid layout for forms */
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+/* Full width class for grid items */
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Password rules display */
+.password-rules {
+    margin-top: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.password-rules p {
+    margin: 6px 0;
+    font-size: 0.92rem;
+    color: var(--text-soft);
+}
+
+/* Valid rule color */
+.valid {
+    color: var(--success);
+}
+
+/* Invalid rule color */
+.invalid {
+    color: var(--danger);
+}
+
+/* =========================
+   6. BUTTONS & LINKS
+   ========================= */
+
+/* Primary button styling */
+button {
+    margin-top: 16px;
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--primary-dark);
+}
+
+/* Link-style button */
+.btn-link {
+    display: inline-block;
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Smaller buttons for actions */
+.btn-small {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.btn-small.approve {
+    background: #15803d;
+}
+
+.btn-small.reject {
+    background: #dc2626;
+}
+
+.btn-small.info {
+    background: #2563eb;
+}
+
+/* Auth footer link styling */
+.auth-link {
+    margin-top: 16px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.auth-link a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* =========================
+   7. ALERTS
+   ========================= */
+
+/* Base alert styling */
+.alert {
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+}
+
+/* Success alert colors */
+.alert.success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid var(--success-border);
+}
+
+/* Error alert colors */
+.alert.error {
+    background: var(--error-bg);
+    color: var(--error-text);
+    border: 1px solid var(--error-border);
+}
+
+/* =========================
+   8. TABLES
+   ========================= */
+
+/* Table styling with collapse borders */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* Table cell padding and borders */
+.table th,
+.table td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+/* Header row styling */
+.table thead th {
+    background: var(--surface-2);
+    font-weight: 600;
+}
+
+/* =========================
+   9. SEARCH & FILTER FORMS
+   ========================= */
+
+/* Page header layout */
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/* Search form layout */
+.search-form {
+    display: flex;
+    gap: 12px;
+    margin: 18px 0 24px;
+}
+
+.search-form input {
+    flex: 1;
+}
+
+.search-form button {
+    width: auto;
+    margin-top: 0;
+    padding: 12px 20px;
+}
+
+/* Filter form grid */
+.filter-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 18px 0 24px;
+}
+
+.filter-form button {
+    margin-top: 0;
+}
+
+/* =========================
+   10. BOOK LISTS & DETAILS
+   ========================= */
+
+/* Grid layout for book cards */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Book card styling */
+.book-card {
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+}
+
+.book-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.15rem;
+    color: var(--text);
+}
+
+.book-card p {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Book actions layout */
+.book-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 14px;
+}
+
+/* Detail page layout */
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+/* Metadata grid */
+.detail-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 18px;
+    margin: 18px 0;
+}
+
+/* Back link styling */
+.back-link {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Status badges */
+.badge-available,
+.badge-issued,
+.badge-low-stock,
+.badge-out-stock {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.badge-available {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-issued {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.badge-low-stock {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.badge-out-stock {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Empty state styling */
+.empty-state-box {
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--surface-2);
+}
+
+/* =========================
+   11. DASHBOARD & STATS
+   ========================= */
+
+/* Dashboard wrapper */
+.dashboard-wrap {
+    display: grid;
+    gap: 24px;
+}
+
+/* Stats grid layout */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+/* Stats card styling */
+.stats-card {
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+}
+
+.stats-card h3 {
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: var(--muted);
+}
+
+.stats-card p {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Quick links grid */
+.quick-links,
+.quick-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* Card link styling */
+.card-link {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    font-weight: 600;
+    transition: 0.2s ease;
+    color: var(--text);
+}
+
+.card-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+/* Dashboard sections layout */
+.dashboard-sections {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+/* Notifications list */
+.notification-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+/* Notification item styling */
+.notification-item {
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+.notification-item h3,
+.notification-item h4 {
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.notification-item p {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.notification-item small {
+    color: #94a3b8;
+    font-size: 0.8rem;
+}
+
+/* =========================
+   12. INFO GRID (ABOUT / CONTACT / PERSONALIZE)
+   ========================= */
+
+/* Info grid layout */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.info-box h3 {
+    margin-bottom: 10px;
+}
+
+/* Checkbox row for preferences */
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-row label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* =========================
+   13. HEADER / NAV / PROFILE
+   ========================= */
+
+/* Site header styling */
+.site-header {
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 14px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Navigation wrapper */
+.nav-wrap {
+    width: min(1250px, 94%);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Left navigation section */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+/* Brand link */
+.brand {
+    color: var(--header-text);
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+/* Main navigation */
+.main-nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.main-nav a {
+    color: var(--nav-link);
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    transition: 0.2s ease;
+    font-weight: 500;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+    background: var(--nav-hover-bg);
+    color: var(--header-text);
+}
+
+/* Right navigation section */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: transparent;
+    color: var(--header-text);
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* Profile menu container */
+.profile-menu {
+    position: relative;
+}
+
+/* Profile toggle button */
+.profile-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--header-text);
+    padding: 8px 12px;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+/* Profile avatar */
+.profile-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+}
+
+/* Profile name */
+.profile-name {
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Profile dropdown menu */
+.profile-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    min-width: 220px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-strong);
+    display: none;
+    overflow: hidden;
+}
+
+.profile-dropdown.show {
+    display: block;
+}
+
+/* Dropdown header */
+.profile-dropdown-head {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.profile-dropdown-head small {
+    color: var(--muted);
+}
+
+/* Dropdown links */
+.profile-dropdown a {
+    display: block;
+    padding: 12px 16px;
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-dropdown a:hover {
+    background: var(--surface-2);
+}
+
+.profile-dropdown a:last-child {
+    border-bottom: none;
+}
+
+/* Danger link color */
+.danger-link {
+    color: var(--danger) !important;
+    font-weight: 600;
+}
+
+/* =========================
+   14. FOOTER
+   ========================= */
+
+/* Site footer container */
+.site-footer {
+    width: min(1200px, 92%);
+    margin: 40px auto 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+/* Footer grid layout */
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.footer-grid h4 {
+    margin-bottom: 10px;
+}
+
+.footer-grid a {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.footer-grid a:hover {
+    color: var(--primary);
+}
+
+/* Footer copyright */
+.footer-copy {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* =========================
+   15. RESPONSIVE
+   ========================= */
+
+/* Tablet adjustments */
+@media (max-width: 992px) {
+    .dashboard-sections {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 900px) {
+    .nav-wrap,
+    .nav-left {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-name {
+        max-width: 100px;
+    }
+}
+
+/* Small mobile adjustments */
+@media (max-width: 768px) {
+    .grid-form,
+    .detail-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .page-head,
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* POST action buttons rendered by post_action() */
+.inline-form { display: inline; margin: 0; padding: 0; }
+.inline-form button { font: inherit; cursor: pointer; }
+.inline-form button.btn-small { border: 0; display: inline-block; }
+.inline-form button.card-link { border: 0; text-align: left; width: 100%; cursor: pointer; }
+.inline-form button.danger-link { background: none; border: 0; padding: 0; color: inherit; text-align: left; width: 100%; }

@@ -1,0 +1,40 @@
+# One-command local setup:  docker compose up --build   ->  http://localhost:8080
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      LMS_BASE_URL: http://localhost:8080
+      DB_HOST: db
+      DB_NAME: library_v2
+      DB_USER: lms
+      DB_PASS: lms_password
+      # OPENROUTER_API_KEY: sk-or-v1-...   # optional, enables the online AI assistant
+    volumes:
+      - uploads:/var/www/html/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: library_v2      # created first, so the app user below gets rights on it
+      MYSQL_USER: lms
+      MYSQL_PASSWORD: lms_password
+    volumes:
+      - dbdata:/var/lib/mysql
+      # Files in this folder run once, in name order, on first start (schema first, then demo data)
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  dbdata:
+  uploads:

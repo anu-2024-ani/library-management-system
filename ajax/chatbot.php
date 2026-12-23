@@ -77,7 +77,7 @@ try {
         'ok' => false,
         'reply' => 'The assistant is currently unavailable.',
         'mode' => 'offline',
-        'error' => $e->getMessage()
+        'error' => 'server'
     ]);
     exit;
 }
